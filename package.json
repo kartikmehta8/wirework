@@ -1,0 +1,26 @@
+{
+  "name": "wirework-poc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Wirework Widgets: a tiny Flutter-like widget-tree UI framework PoC (from scratch).",
+  "scripts": {
+    "dev": "parcel src/index.html --port 1234 --no-cache",
+    "dev:fast": "parcel src/index.html --port 1234",
+    "dev:parcel": "npm run dev",
+    "dev:nocache": "npm run dev",
+    "dev:isolated": "parcel src/index.html --port 1234 --cache-dir .parcel-cache-dev",
+    "clean": "node -e \"const fs=require('fs'); for (const p of ['dist','.parcel-cache']) fs.rmSync(p,{recursive:true,force:true});\"",
+    "clean:cache": "node -e \"const fs=require('fs'); fs.rmSync('.parcel-cache',{recursive:true,force:true}); fs.rmSync('.parcel-cache-dev',{recursive:true,force:true});\"",
+    "dev:reset": "npm run clean && npm run dev",
+    "dev:reset:nocache": "npm run clean && npm run dev:nocache",
+    "build": "parcel build src/index.html --dist-dir dist",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check"
+  },
+  "devDependencies": {
+    "@parcel/transformer-sass": "^2.16.3",
+    "parcel": "^2.12.0",
+    "prettier": "^3.6.2",
+    "sass": "^1.77.8"
+  }
+}
